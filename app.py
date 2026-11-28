@@ -1,7 +1,13 @@
+import os
+import sys
+
+_pkg_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.python_packages')
+if os.path.isdir(_pkg_dir) and _pkg_dir not in sys.path:
+    sys.path.insert(0, _pkg_dir)
+
 from flask import Flask, render_template, request, jsonify
 import requests
 import re
-import os
 from datetime import datetime
 
 app = Flask(__name__)
@@ -465,4 +471,6 @@ def analyze_repo():
         return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    port = int(os.environ.get('PORT', 5000))
+    host = os.environ.get('HOST', '0.0.0.0')
+    app.run(debug=True, use_reloader=False, host=host, port=port)
